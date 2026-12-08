@@ -1,0 +1,64 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : <<<Seu Nome>>>
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/2448
+Data        : 23/08/2026
+Objetivo    : calcular o tempo total que um carteiro leva para entregar encomendas, levando em conta a ordem que elas foram feitas
+Dificuldade : implementar a busca binária
+Uso de IA   : usei tentando implementar juntos a busca binária através de perguntas e respostas
+-------------------------------------------------------------------------- */
+#include <stdio.h>
+
+#define MAX 45005
+
+int casas[MAX];
+
+int buscaBinaria(int n, int valor) {
+
+    int inicio = 0, fim = n - 1;
+
+    while (inicio <= fim) {
+
+        int meio = (inicio + fim) / 2;
+
+        if (casas[meio] == valor) {
+            return meio;
+        }
+
+        if (valor < casas[meio]) {
+            fim = meio - 1;
+        }
+        else {
+            inicio = meio + 1;
+        }
+    }
+
+    return -1;
+}
+
+int main() {
+
+    int n, m, atual = 0, destino, i, valor;
+    long long tempo = 0;
+
+    scanf("%d %d", &n, &m);
+
+    for (i = 0; i < n; i++) {
+        scanf("%d", &casas[i]);
+    }
+
+    for (i = 0; i < m; i++) {
+        scanf("%d", &valor);
+        destino = buscaBinaria(n, valor);
+        int diferenca = destino - atual;
+
+        if (diferenca < 0) {
+            diferenca = -diferenca;
+        }
+        tempo += diferenca;
+        atual = destino;
+    }
+    printf("%lld\n", tempo);
+    return 0;
+}
