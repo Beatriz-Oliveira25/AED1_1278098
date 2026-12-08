@@ -1,0 +1,116 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Beatriz Silva Oliveira
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1068
+Data        : 02/12/2026 
+Objetivo    : encontrar o menor custo para enviar uma carta, considerando todos os caminhos possíveis
+Dificuldade : entender como implementar as regras especiais de cada país
+Uso de IA   : Eu usei IA para conferir o que estava fazendo errado dps de muito tempo testando
+-------------------------------------------------------------------------- */
+
+#include <stdio.h>
+
+#define INF 1000000000
+#define MAX 501
+
+int main() {
+
+    int n, m;
+    int dist[MAX][MAX];
+
+    while (1) {
+
+        scanf("%d %d", &n, &m);
+
+        if (n == 0 && m == 0) {
+            break;
+        }
+
+        int i, j, k;
+        int x, y, h;
+
+        // Inicializando a matriz
+        for (i = 1; i <= n; i++) {
+            for (j = 1; j <= n; j++) {
+
+                if (i == j) {
+                    dist[i][j] = 0;
+                }
+                else {
+                    dist[i][j] = INF;
+                }
+
+            }
+        }
+
+        // Lendo as estradas
+        for (i = 0; i < m; i++) {
+
+            scanf("%d %d %d", &x, &y, &h);
+
+            if (h < dist[x][y]) {
+                dist[x][y] = h;
+            }
+
+        }
+
+        // Verificando cidades do mesmo país
+        for (i = 1; i <= n; i++) {
+            for (j = 1; j <= n; j++) {
+
+                if (dist[i][j] != INF &&
+                    dist[j][i] != INF) {
+
+                    dist[i][j] = 0;
+                    dist[j][i] = 0;
+
+                }
+
+            }
+        }
+
+        // Floyd-Warshall
+        for (k = 1; k <= n; k++) {
+            for (i = 1; i <= n; i++) {
+                for (j = 1; j <= n; j++) {
+
+                    if (dist[i][k] != INF &&
+                        dist[k][j] != INF) {
+
+                        if (dist[i][k] + dist[k][j] < dist[i][j]) {
+
+                            dist[i][j] =
+                            dist[i][k] + dist[k][j];
+
+                        }
+
+                    }
+
+                }
+            }
+        }
+
+        // Consultas
+        int consultas;
+        scanf("%d", &consultas);
+
+        for (i = 0; i < consultas; i++) {
+
+            scanf("%d %d", &x, &y);
+
+            if (dist[x][y] == INF) {
+                printf("Nao e possivel entregar a carta\n");
+            }
+            else {
+                printf("%d\n", dist[x][y]);
+            }
+
+        }
+
+        printf("\n");
+
+    }
+
+    return 0;
+}
