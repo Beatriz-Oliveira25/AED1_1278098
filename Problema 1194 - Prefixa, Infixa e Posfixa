@@ -1,0 +1,49 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Beatriz Silva Oliveira
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1194
+Data        : 02/10/2026
+Objetivo    : Descobrir como é a pós-fixa a partir de uma infixa e uma pré-fixa;
+Dificuldade : eu acho que entender msm como eu faria o problema, pra entender a relaçao de um pros outros
+-------------------------------------------------------------------------- */
+
+#include <stdio.h>
+#include <string.h>
+char prefixa[30];
+char infixa[30];
+
+int buscar(char c, int inicio, int fim) {
+    for (int i = inicio; i <= fim; i++) {
+        if (infixa[i] == c) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void posOrdem(int inicioPre, int inicioIn, int tamanho) {
+    if (tamanho <= 0) {
+        return;
+    }
+
+    char raiz = prefixa[inicioPre];
+    int pos = buscar(raiz, inicioIn, inicioIn + tamanho - 1);
+    int qtdEsq = pos - inicioIn;
+    posOrdem(inicioPre + 1, inicioIn, qtdEsq);
+
+    posOrdem(inicioPre + qtdEsq + 1, pos + 1, tamanho - qtdEsq - 1);
+
+    printf("%c", raiz);
+}
+
+int main() {
+    int c, n;
+    scanf("%d", &c);
+    while (c--) {
+        scanf("%d %s %s", &n, prefixa, infixa);
+        posOrdem(0, 0, n);
+        printf("\n");
+    }
+    return 0;
+}
