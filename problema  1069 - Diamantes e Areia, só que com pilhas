@@ -1,0 +1,83 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Beatriz Silva Oliveira
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1069
+Data        : 08/12/2026
+Objetivo    : Contar a quantidade de diamantes que podem ser formados
+Dificuldade : eu acho que foi a parte de usar a pilha nesse exercício
+Uso de IA   : usei a IA para entender melhor como funciona uma pilha com uma lista encadeada
+-------------------------------------------------------------------------- */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct celula {
+    char valor;
+    struct celula *prox;
+} cel;
+
+// Inicializa a pilha
+void inicializa(cel **topo) {
+    *topo = NULL;
+}
+
+// Verifica se a pilha está vazia
+int vazia(cel *topo) {
+    return topo == NULL;
+}
+
+// Insere um elemento na pilha
+void empilha(cel **topo, char valor) {
+    cel *novo = (cel*) malloc(sizeof(cel));
+
+    novo->valor = valor;
+    novo->prox = *topo;
+
+    *topo = novo;
+}
+
+// Remove um elemento da pilha
+void desempilha(cel **topo) {
+    if (!vazia(*topo)) {
+        cel *aux = *topo;
+
+        *topo = (*topo)->prox;
+
+        free(aux);
+    }
+}
+
+// Libera toda a pilha
+void libera(cel **topo) {
+    while (!vazia(*topo)) {
+        desempilha(topo);
+    }
+}
+
+int main() {
+    int n, diamantes;
+    char expressao[1001];
+    scanf("%d", &n);
+    while (n--) {
+        cel *topo;
+        inicializa(&topo);
+        diamantes = 0;
+        scanf("%1000s", expressao);
+        for (int i = 0; expressao[i] != '\0'; i++) {
+            if (expressao[i] == '<') {
+                empilha(&topo, '<');
+            }
+            else if (expressao[i] == '>') {
+                if (!vazia(topo)) {
+                    desempilha(&topo);
+                    diamantes++;
+                }
+            }
+        }
+        printf("%d\n", diamantes);
+        libera(&topo);
+    }
+    return 0;
+}
