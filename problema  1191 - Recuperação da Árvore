@@ -1,0 +1,47 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Beatriz Silva Oliveira
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1191
+Data        : 20/11/2026
+Objetivo    : Reconstruir uma árvore binária a partir dos percursos prefixo e infixo e imprimir seu percurso posfixo.
+Dificuldade : Separar corretamente as subárvores esquerda e direita durante a recursão.
+Uso de IA   : usei a IA pra me dar uma noção geral sobre a estrutura do código
+-------------------------------------------------------------------------- */
+
+#include <stdio.h>
+#include <string.h>
+#define MAX 30
+char prefixa[MAX];
+char infixa[MAX];
+
+int buscar(char raiz, int inicio, int fim) {
+    for (int i = inicio; i <= fim; i++) {
+        if (infixa[i] == raiz) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void posOrdem(int inicioPre, int inicioIn, int tamanho) {
+    if (tamanho <= 0) {
+        return;
+    }
+    char raiz = prefixa[inicioPre];
+    int pos = buscar(raiz, inicioIn, inicioIn + tamanho - 1);
+    int qtdEsq = pos - inicioIn;
+    posOrdem(inicioPre + 1, inicioIn, qtdEsq);
+    posOrdem(inicioPre + qtdEsq + 1, pos + 1, tamanho - qtdEsq - 1);
+
+    printf("%c", raiz);
+}
+
+int main() {
+    while (scanf("%s %s", prefixa, infixa) == 2) {
+        int n = strlen(prefixa);
+        posOrdem(0, 0, n);
+        printf("\n");
+    }
+    return 0;
+}
