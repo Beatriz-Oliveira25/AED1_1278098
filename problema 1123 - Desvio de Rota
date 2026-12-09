@@ -1,0 +1,87 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Beatriz Silva Oliveira
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1123
+Data        : 25/11/2026
+Objetivo    : Encontrar o menor custo de pedágio para chegar ao destino, respeitando a rota de serviço obrigatória.
+Dificuldade : Adaptar o algoritmo de Dijkstra pro que o exercício está pedindo
+Uso de IA   : Usei pra deixar mais claro a adaptação do algoritmo de Dijkstra.
+-------------------------------------------------------------------------- */
+
+#include <stdio.h>
+
+#define MAX 250
+#define INF 100000000000
+
+long long adj[MAX][MAX];
+long long dist[MAX];
+int visitado[MAX];
+
+int main() {
+    int n, m, c, k;
+    int u, v, p;
+
+    while (1) {
+        scanf("%d %d %d %d", &n, &m, &c, &k);
+        if (n == 0 && m == 0 && c == 0 && k == 0) {
+            break;
+        }
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                adj[i][j] = INF;
+            }
+        }
+
+        for (int i = 0; i < m; i++) {
+            scanf("%d %d %d", &u, &v, &p);
+            adj[u][v] = p;
+            adj[v][u] = p;
+        }
+        for (int i = 0; i < n; i++) {
+            dist[i] = INF;
+            visitado[i] = 0;
+        }
+        
+        dist[k] = 0;
+        for (int i = 0; i < n; i++) {
+            int menor = -1;
+            for (int j = 0; j < n; j++) {
+                if (!visitado[j] &&
+                    (menor == -1 || dist[j] < dist[menor])) {
+                    menor = j;
+                }
+            }
+            if (menor == -1 || dist[menor] == INF) {
+                break;
+            }
+            visitado[menor] = 1;
+
+            if (menor == c - 1) {
+                break;
+            }
+
+            if (menor < c) {
+                int prox = menor + 1;
+                if (adj[menor][prox] != INF) {
+                    if (dist[prox] > dist[menor] + adj[menor][prox]) {
+                        dist[prox] = dist[menor] + adj[menor][prox];
+                    }
+                }
+            }
+
+            else {
+                for (int j = 0; j < n; j++) {
+                    if (adj[menor][j] != INF) {
+                        if (dist[j] > dist[menor] + adj[menor][j]) {
+                            dist[j] = dist[menor] + adj[menor][j];
+                        }
+                    }
+                }
+            }
+        }
+        printf("%lld\n", dist[c - 1]);
+    }
+
+    return 0;
+}
