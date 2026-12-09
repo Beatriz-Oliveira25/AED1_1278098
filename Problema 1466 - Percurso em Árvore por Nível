@@ -3,7 +3,7 @@ Disciplina  : Algortimo e Estrutura de Dados 2026S1
 Nome        : Beatriz Silva Oliveira
 Linguagem   : C
 Problema    : https://judge.beecrowd.com/pt/problems/view/1466
-Data        : 23/10/2026
+Data        : 13/11/2026
 Objetivo    : Construir uma árvore binária de busca e imprimir seus nós utilizando o percurso por nível.
 Dificuldade : acho que foi implementar a fila para realizar a busca em largura (BFS)
 Uso de IA   : não utilizei IA
