@@ -1,0 +1,108 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Beatriz Silva Oliveira
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1466
+Data        : 23/10/2026
+Objetivo    : Construir uma árvore binária de busca e imprimir seus nós utilizando o percurso por nível.
+Dificuldade : acho que foi implementar a fila para realizar a busca em largura (BFS)
+Uso de IA   : não utilizei IA
+-------------------------------------------------------------------------- */
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct No {
+    int valor;
+    struct No *esq;
+    struct No *dir;
+} No;
+
+// Insere um valor na árvore binária de busca
+No* inserir(No *raiz, int valor) {
+    if (raiz == NULL) {
+        No *novo = (No*) malloc(sizeof(No));
+
+        novo->valor = valor;
+        novo->esq = NULL;
+        novo->dir = NULL;
+
+        return novo;
+    }
+
+    if (valor < raiz->valor) {
+        raiz->esq = inserir(raiz->esq, valor);
+    }
+    else {
+        raiz->dir = inserir(raiz->dir, valor);
+    }
+
+    return raiz;
+}
+
+// Percorre a árvore por nível usando uma fila
+void percursoNivel(No *raiz) {
+    No *fila[505];
+    int inicio = 0;
+    int fim = 0;
+
+    fila[fim++] = raiz;
+
+    int primeiro = 1;
+
+    while (inicio < fim) {
+        No *atual = fila[inicio++];
+
+        if (!primeiro) {
+            printf(" ");
+        }
+
+        printf("%d", atual->valor);
+        primeiro = 0;
+
+        if (atual->esq != NULL) {
+            fila[fim++] = atual->esq;
+        }
+
+        if (atual->dir != NULL) {
+            fila[fim++] = atual->dir;
+        }
+    }
+}
+
+// Libera a memória da árvore
+void liberar(No *raiz) {
+    if (raiz == NULL) {
+        return;
+    }
+
+    liberar(raiz->esq);
+    liberar(raiz->dir);
+    free(raiz);
+}
+
+int main() {
+    int casos, n, valor;
+
+    scanf("%d", &casos);
+
+    for (int c = 1; c <= casos; c++) {
+        No *raiz = NULL;
+
+        scanf("%d", &n);
+
+        for (int i = 0; i < n; i++) {
+            scanf("%d", &valor);
+            raiz = inserir(raiz, valor);
+        }
+
+        printf("Case %d:\n", c);
+
+        percursoNivel(raiz);
+
+        printf("\n\n");
+
+        liberar(raiz);
+    }
+
+    return 0;
+}
