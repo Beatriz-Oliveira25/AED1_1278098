@@ -1,0 +1,32 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Beatriz SIlva Oliveira
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1172
+Data        : 04/12/2026
+Objetivo    : Ler 10 números inteiros, substituir os valores <= zero por 1 e imprimir o vetor atualizado.
+Dificuldade : mudar a lógica para só ponteiros
+Uso de IA   : eu usei a IA pr entender como eu alteraa de vetores pra ponteiros
+-------------------------------------------------------------------------- */
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int *vetor;
+    int i;
+    vetor = (int*) malloc(10 * sizeof(int));
+
+    for (i = 0; i < 10; i++) {
+        scanf("%d", vetor + i);
+        if (*(vetor + i) <= 0) {
+            *(vetor + i) = 1;
+        }
+    }
+
+    for (i = 0; i < 10; i++) {
+        printf("X[%d] = %d\n", i, *(vetor + i));
+    }
+    free(vetor);
+    return 0;
+}
