@@ -1,6 +1,6 @@
 /* --------------------------------------------------------------------------
 Disciplina  : Algortimo e Estrutura de Dados 2026S1
-Nome        : <<<Seu Nome>>>
+Nome        : Beatriz Silva Oliveira
 Linguagem   : C
 Problema    : https://judge.beecrowd.com/pt/problems/view/1082
 Data        : 10/11/2026
